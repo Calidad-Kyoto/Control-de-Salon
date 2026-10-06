@@ -738,7 +738,8 @@ function renderSubmitBtn() {
   const t   = TURNO_CONFIG[state.turnoActual];
   btn.className   = `submit-btn ${t.btnClase}`;
   btn.textContent = `Guardar ${t.nombre}`;
-  btn.disabled    = true;
+  // Sólo queda bloqueado si todavía no se eligió sucursal (si ya está elegida, se puede reintentar)
+  btn.disabled    = !state.sucursal;
 }
 
 function buildItems(area) {
@@ -803,7 +804,7 @@ async function enviarTurno() {
     } else throw new Error('Error servidor');
   } catch(e) {
     showToast('✗ Error al guardar. Verificá la conexión.', true);
-    btn.disabled = false; renderSubmitBtn();
+    renderSubmitBtn();
   }
 }
 
