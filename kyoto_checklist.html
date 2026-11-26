@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KYOTO Nissan — Check List Diario</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 58 58'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='4' y='14' width='44' height='44' rx='11'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x='4' y='14' width='44' height='44' rx='11' fill='%237dc142'/%3E%3Cpath d='M12 35c4-3 8-2 11 3l3 5c8-16 18-28 34-39c-11 11-22 26-29 45c-3 1-5 1-7 0z' fill='%237dc142'/%3E%3Cpath clip-path='url(%23c)' d='M12 35c4-3 8-2 11 3l3 5c8-16 18-28 34-39c-11 11-22 26-29 45c-3 1-5 1-7 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1371,14 +1372,14 @@ function renderEntregas() {
 
   document.getElementById('entContenido').innerHTML = `
     <div class="section">
+      <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
+      <div class="sucursal-grid cinco">${sucursalGridHTML(SUCURSALES_ENT, 'eSelectSucursal')}</div>
+    </div>
+    <div class="section">
       <div class="section-header"><div class="section-title">🙋 &nbsp;Nombre del cliente</div></div>
       <div class="cliente-wrap">
         <input type="text" class="cliente-input" id="ent_cliente" placeholder="Nombre y apellido" autocomplete="off">
       </div>
-    </div>
-    <div class="section">
-      <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
-      <div class="sucursal-grid cinco">${sucursalGridHTML(SUCURSALES_ENT, 'eSelectSucursal')}</div>
     </div>
     <div class="section">
       <div class="section-header"><div class="section-title">🚘 &nbsp;Vehículo a entregar</div></div>
@@ -1420,8 +1421,8 @@ function eSelectSiNo(idx, valor, btn) {
 async function enviarEntrega() {
   const cliente = document.getElementById('ent_cliente').value.trim();
   const faltan = [];
-  if (!cliente)         faltan.push('el nombre del cliente');
   if (!eState.sucursal) faltan.push('la sucursal');
+  if (!cliente)         faltan.push('el nombre del cliente');
   if (!eState.vehiculo) faltan.push('el vehículo');
   const sinResponder = PREGUNTAS_ENTREGA.filter((_, i) => !eState.sinoState[i]).length;
   if (sinResponder) faltan.push(`${sinResponder} pregunta${sinResponder > 1 ? 's' : ''}`);
@@ -1489,14 +1490,14 @@ function renderTestDrive() {
 
   document.getElementById('tdContenido').innerHTML = `
     <div class="section">
+      <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
+      <div class="sucursal-grid">${sucursalGridHTML(SUCURSALES_BASE, 'tSelectSucursal')}</div>
+    </div>
+    <div class="section">
       <div class="section-header"><div class="section-title">👔 &nbsp;Nombre del vendedor</div></div>
       <div class="cliente-wrap">
         <input type="text" class="cliente-input" id="td_vendedor" placeholder="Nombre y apellido" autocomplete="off">
       </div>
-    </div>
-    <div class="section">
-      <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
-      <div class="sucursal-grid">${sucursalGridHTML(SUCURSALES_BASE, 'tSelectSucursal')}</div>
     </div>
     <div class="section">
       <div class="section-header"><div class="section-title">🔑 &nbsp;Vehículo del test drive</div></div>
@@ -1553,8 +1554,8 @@ async function enviarTestDrive() {
   const vendedor = document.getElementById('td_vendedor').value.trim();
   const cliente  = document.getElementById('td_cliente').value.trim();
   const faltan = [];
-  if (!vendedor)        faltan.push('el nombre del vendedor');
   if (!tState.sucursal) faltan.push('la sucursal');
+  if (!vendedor)        faltan.push('el nombre del vendedor');
   if (!tState.vehiculo) faltan.push('el vehículo');
   if (!cliente)         faltan.push('el nombre del cliente');
   if (!tState.firmado)  faltan.push('si está firmado');
