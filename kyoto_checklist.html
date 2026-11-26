@@ -1371,6 +1371,12 @@ function renderEntregas() {
 
   document.getElementById('entContenido').innerHTML = `
     <div class="section">
+      <div class="section-header"><div class="section-title">🙋 &nbsp;Nombre del cliente</div></div>
+      <div class="cliente-wrap">
+        <input type="text" class="cliente-input" id="ent_cliente" placeholder="Nombre y apellido" autocomplete="off">
+      </div>
+    </div>
+    <div class="section">
       <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
       <div class="sucursal-grid cinco">${sucursalGridHTML(SUCURSALES_ENT, 'eSelectSucursal')}</div>
     </div>
@@ -1412,7 +1418,9 @@ function eSelectSiNo(idx, valor, btn) {
 }
 
 async function enviarEntrega() {
+  const cliente = document.getElementById('ent_cliente').value.trim();
   const faltan = [];
+  if (!cliente)         faltan.push('el nombre del cliente');
   if (!eState.sucursal) faltan.push('la sucursal');
   if (!eState.vehiculo) faltan.push('el vehículo');
   const sinResponder = PREGUNTAS_ENTREGA.filter((_, i) => !eState.sinoState[i]).length;
@@ -1428,7 +1436,8 @@ async function enviarEntrega() {
     hora:     new Date().toLocaleTimeString('es-AR'),
     sucursal: eState.sucursal,
     vehiculo: eState.vehiculo,
-    items:    JSON.stringify(PREGUNTAS_ENTREGA.map((label, i) => ({
+    cliente:  cliente,
+    items:   JSON.stringify(PREGUNTAS_ENTREGA.map((label, i) => ({
       item:      label,
       respuesta: eState.sinoState[i],
       ok:        eState.sinoState[i] === 'SI',
@@ -1446,7 +1455,7 @@ async function enviarEntrega() {
       <div class="all-done">
         <div class="all-done-icon">✅</div>
         <div class="all-done-title">Entrega registrada</div>
-        <div class="all-done-sub">${esc(payload.vehiculo)}<br>${esc(payload.sucursal)} · ${esc(payload.hora.slice(0, 5))}hs<br><br>${r.cumplidos} de ${r.total} puntos cumplidos (${r.porcentaje}%)</div>
+        <div class="all-done-sub">${esc(payload.cliente)}<br>${esc(payload.vehiculo)}<br>${esc(payload.sucursal)} · ${esc(payload.hora.slice(0, 5))}hs<br><br>${r.cumplidos} de ${r.total} puntos cumplidos (${r.porcentaje}%)</div>
         <span class="all-done-kanji">納車</span>
       </div>
       <div class="submit-zone">
@@ -1479,6 +1488,12 @@ function renderTestDrive() {
       </div>`).join('');
 
   document.getElementById('tdContenido').innerHTML = `
+    <div class="section">
+      <div class="section-header"><div class="section-title">👔 &nbsp;Nombre del vendedor</div></div>
+      <div class="cliente-wrap">
+        <input type="text" class="cliente-input" id="td_vendedor" placeholder="Nombre y apellido" autocomplete="off">
+      </div>
+    </div>
     <div class="section">
       <div class="section-header"><div class="section-title">📍 &nbsp;Sucursal</div></div>
       <div class="sucursal-grid">${sucursalGridHTML(SUCURSALES_BASE, 'tSelectSucursal')}</div>
@@ -1535,8 +1550,10 @@ function tSelectFirmado(valor, btn) {
 }
 
 async function enviarTestDrive() {
-  const cliente = document.getElementById('td_cliente').value.trim();
+  const vendedor = document.getElementById('td_vendedor').value.trim();
+  const cliente  = document.getElementById('td_cliente').value.trim();
   const faltan = [];
+  if (!vendedor)        faltan.push('el nombre del vendedor');
   if (!tState.sucursal) faltan.push('la sucursal');
   if (!tState.vehiculo) faltan.push('el vehículo');
   if (!cliente)         faltan.push('el nombre del cliente');
@@ -1554,6 +1571,7 @@ async function enviarTestDrive() {
     hora:     new Date().toLocaleTimeString('es-AR'),
     sucursal: tState.sucursal,
     vehiculo: tState.vehiculo,
+    vendedor: vendedor,
     cliente:  cliente,
     firmado:  tState.firmado,
     feedback: JSON.stringify(FEEDBACK_TD.map((item, i) => ({ item: item, valor: tState.feedback[i] }))),
